@@ -2,6 +2,8 @@
 
 A personal website and blog template built with Next.js 16, React 19, Tailwind CSS, and MDX.
 
+Check out www.artkaiser.net to view a live implementation of this template.
+
 ## Quick Start
 
 ```bash
