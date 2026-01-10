@@ -13,6 +13,10 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000) to view the site.
 
+## Deploy to Vercel
+
+The easiest way to deploy. Push to GitHub, import at [vercel.com/new](https://vercel.com/new), add environment variables, and deploy.
+
 ## Tech Stack
 
 - **Next.js 16** - Server-side rendering and static generation
@@ -71,9 +75,29 @@ const brandColors = {
 }
 ```
 
+### Contact Form
+
+The contact form uses **Cloudflare Turnstile** for spam protection and **Resend** for email delivery.
+
+Set these environment variables:
+
+```bash
+# Cloudflare Turnstile (https://dash.cloudflare.com/turnstile)
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=your-site-key
+TURNSTILE_SECRET_KEY=your-secret-key
+
+# Resend (https://resend.com)
+RESEND_API_KEY=re_xxxxxxxxx
+CONTACT_EMAIL=you@example.com
+```
+
+**Note:** If your domain is on Cloudflare, add it in Resend to send from a custom address instead of `onboarding@resend.dev`.
+
+Without these variables, form submissions log to the console (useful for local dev).
+
 ## Blog Posts
 
-Add `.mdx` files to `content/posts/` with frontmatter:
+Add `.mdx` files to `content/posts/` with metadata at the top:
 
 ```markdown
 ---
