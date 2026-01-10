@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Apply theme colors via CSS variables - single dark theme */
+  :root {
+    /* Background colors */
+    --color-bg: theme('colors.theme.bg.DEFAULT');
+    --color-bg-alt: theme('colors.theme.bg.alt');
+    --color-bg-surface: theme('colors.theme.bg.surface');
+
+    /* Text colors */
+    --color-text: theme('colors.theme.text.DEFAULT');
+    --color-text-muted: theme('colors.theme.text.muted');
+    --color-text-subtle: theme('colors.theme.text.subtle');
+
+    /* Border colors */
+    --color-border: theme('colors.theme.border.DEFAULT');
+    --color-border-hover: theme('colors.theme.border.hover');
+
+    /* Link colors */
+    --color-link: theme('colors.theme.link');
+    --color-link-hover: theme('colors.theme.linkHover');
+
+    /* Button colors */
+    --color-button: theme('colors.theme.button');
+    --color-button-hover: theme('colors.theme.buttonHover');
+
+    /* Code block colors */
+    --color-code-bg: theme('colors.theme.code.bg');
+    --color-code-text: theme('colors.theme.code.text');
+    --color-code-comment: theme('colors.theme.code.comment');
+    --color-code-keyword: theme('colors.theme.code.keyword');
+    --color-code-string: theme('colors.theme.code.string');
+    --color-code-function: theme('colors.theme.code.function');
+    --color-code-variable: theme('colors.theme.code.variable');
+  }
+
+  /* Dark mode uses same colors (single theme) */
+  .dark {
+    --color-bg: theme('colors.theme.bg.DEFAULT');
+    --color-bg-alt: theme('colors.theme.bg.alt');
+    --color-bg-surface: theme('colors.theme.bg.surface');
+    --color-text: theme('colors.theme.text.DEFAULT');
+    --color-text-muted: theme('colors.theme.text.muted');
+    --color-text-subtle: theme('colors.theme.text.subtle');
+    --color-border: theme('colors.theme.border.DEFAULT');
+    --color-border-hover: theme('colors.theme.border.hover');
+  }
+
+  /* Apply base theme colors to body */
+  body {
+    @apply bg-[var(--color-bg)] text-[var(--color-text)] antialiased font-sans;
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  /* Prose styles for blog content - optimized for long-form reading */
+  .prose {
+    @apply text-[var(--color-text)] leading-relaxed;
+    font-size: 1.0625rem; /* Slightly larger for readability */
+    line-height: 1.75;
+  }
+
+  .prose h1 {
+    @apply text-3xl font-bold text-[var(--color-text)] mb-6 mt-0;
+    letter-spacing: -0.025em;
+  }
+
+  .prose h2 {
+    @apply text-2xl font-bold text-[var(--color-text)] mb-4 mt-10;
+    letter-spacing: -0.025em;
+  }
+
+  .prose h3 {
+    @apply text-xl font-semibold text-[var(--color-text)] mb-3 mt-8;
+  }
+
+  .prose h4 {
+    @apply text-lg font-semibold text-[var(--color-text)] mb-2 mt-6;
+  }
+
+  .prose p {
+    @apply mb-6;
+  }
+
+  .prose a {
+    @apply text-[var(--color-link)] hover:text-[var(--color-link-hover)];
+    @apply underline underline-offset-2;
+    @apply transition-colors duration-150;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 50%, transparent);
+  }
+
+  .prose a:hover {
+    text-decoration-color: var(--color-link-hover);
+  }
+
+  .prose ul,
+  .prose ol {
+    @apply mb-6 pl-6;
+  }
+
+  .prose ul {
+    @apply list-disc;
+  }
+
+  .prose ol {
+    @apply list-decimal;
+  }
+
+  .prose li {
+    @apply mb-2 pl-1;
+  }
+
+  .prose li > ul,
+  .prose li > ol {
+    @apply mt-2 mb-0;
+  }
+
+  /* Inline code */
+  .prose code:not(pre code) {
+    @apply bg-[var(--color-bg-alt)] text-[var(--color-link)] font-mono;
+    @apply px-1.5 py-0.5 rounded text-[0.9em] font-medium;
+    @apply border border-[var(--color-border)];
+  }
+
+  /* Code blocks */
+  .prose pre {
+    @apply bg-[var(--color-code-bg)] text-[var(--color-code-text)] font-mono;
+    @apply p-4 rounded-lg overflow-x-auto mb-6;
+    @apply border border-[var(--color-border)];
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .prose pre code {
+    @apply bg-transparent p-0 border-0 text-inherit font-mono;
+    font-size: inherit;
+  }
+
+  .prose blockquote {
+    @apply border-l-4 border-[var(--color-link)];
+    @apply pl-5 py-1 my-6;
+    @apply text-[var(--color-text-muted)] italic;
+    @apply bg-[var(--color-bg-alt)] rounded-r-lg;
+  }
+
+  .prose blockquote p {
+    @apply mb-0;
+  }
+
+  .prose hr {
+    @apply border-[var(--color-border)] my-10;
+  }
+
+  .prose img {
+    @apply rounded-lg my-6;
+  }
+
+  .prose table {
+    @apply w-full border-collapse mb-6;
+  }
+
+  .prose th {
+    @apply border border-[var(--color-border)] bg-[var(--color-bg-alt)];
+    @apply px-4 py-2 text-left font-semibold;
+  }
+
+  .prose td {
+    @apply border border-[var(--color-border)] px-4 py-2;
+  }
+
+  .prose strong {
+    @apply font-semibold text-[var(--color-text)];
+  }
+
+  .prose em {
+    @apply italic;
+  }
+
+  /* Card/Surface components */
+  .surface {
+    @apply bg-[var(--color-bg-surface)] border border-[var(--color-border)];
+    @apply rounded-lg transition-all duration-200;
+  }
+
+  .surface:hover {
+    @apply border-[var(--color-border-hover)];
+  }
+
+  .surface-alt {
+    @apply bg-[var(--color-bg-alt)] border border-[var(--color-border)];
+    @apply rounded-lg;
+  }
+
+  /* Section backgrounds */
+  .section-alt {
+    @apply bg-[var(--color-bg-alt)];
+  }
+
+  /* Text utilities */
+  .text-muted {
+    @apply text-[var(--color-text-muted)];
+  }
+
+  .text-subtle {
+    @apply text-[var(--color-text-subtle)];
+  }
+
+  /* Animations */
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

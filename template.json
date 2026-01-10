@@ -1,0 +1,67 @@
+{
+  "id": "portfolio",
+  "name": "Portfolio",
+  "description": "Personal portfolio with optional blog, projects, about, and contact sections",
+  "category": "portfolio",
+  "previewImage": "/templates/portfolio/preview.png",
+  "features": [
+    {
+      "id": "blog",
+      "name": "Blog Section",
+      "description": "Personal blog with MDX support for writing articles",
+      "default": true
+    },
+    {
+      "id": "projects",
+      "name": "Projects Section",
+      "description": "Showcase your projects with links and descriptions",
+      "default": true
+    },
+    {
+      "id": "about",
+      "name": "About Section",
+      "description": "Tell visitors about yourself and your background",
+      "default": true
+    },
+    {
+      "id": "contact",
+      "name": "Contact Section",
+      "description": "Contact form and social links for getting in touch",
+      "default": true
+    },
+    {
+      "id": "profilePhoto",
+      "name": "Profile Photo",
+      "description": "Display a round profile photo on the homepage",
+      "default": true
+    }
+  ],
+  "requiredPlugins": [],
+  "optionalPlugins": ["features"],
+  "variables": {
+    "PROJECT_NAME": {
+      "description": "Project name",
+      "default": "my-portfolio"
+    },
+    "BRAND_NAME": {
+      "description": "Your name or brand name",
+      "required": true
+    },
+    "BRAND_TAGLINE": {
+      "description": "Your tagline or role",
+      "default": "Developer & Designer"
+    },
+    "PRIMARY_COLOR": {
+      "description": "Primary brand color (hex)",
+      "default": "#6366f1"
+    },
+    "SECONDARY_COLOR": {
+      "description": "Secondary color (hex)",
+      "default": "#64748b"
+    },
+    "ACCENT_COLOR": {
+      "description": "Accent color (hex)",
+      "default": "#f59e0b"
+    }
+  }
+}
