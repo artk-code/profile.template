@@ -1,56 +1,50 @@
 ---
-title: "How To Build This Website"
+title: "Site Architecture"
 date: "2026-01-10"
-excerpt: "A quick look at the tech stack behind this site and how you can run it yourself."
+excerpt: "Technical overview of the stack and key configuration files."
 category: "Engineering"
 ---
 
-# Building My Personal Corner on the Web
+# Site Architecture
 
-I've finally set up my personal website! It's a place where I can share my thoughts, projects, and experiences.
+This template runs on **Next.js 16** with **React 19**, **Tailwind CSS**, and **MDX** for blog content.
 
-## The Tech Stack
+## Key Files
 
-This site is built with a modern stack that emphasizes performance and developer experience:
+| File | Purpose |
+|------|---------|
+| `brand.config.ts` | Name, bio, social links, feature toggles |
+| `tailwind.config.ts` | Colors and theme configuration |
+| `content/posts/` | Blog post MDX files |
+| `public/profile.svg` | Profile photo |
 
-- **Next.js 15**: For server-side rendering and static generation.
-- **Tailwind CSS**: For rapid, utility-first styling.
-- **MDX**: For writing blog posts like this one using Markdown.
-- **TypeScript**: For type safety and better tooling.
+## Configuration
 
-## How to Run This Locally
+Edit `brand.config.ts` to customize:
 
-If you like this design, you can actually use the same template code! Here is how I set it up on my machine:
-
-### 1. Clone the Repository
-
-First, grab the code from GitHub:
-
-```bash
-git clone https://github.com/artk-code/profile.template.git
-cd profile.template
+```typescript
+export const BrandConfig = {
+  core: {
+    name: "Your Name",
+    initials: "YN",
+    tagline: "Your Role",
+    social: { /* links */ }
+  },
+  features: {
+    blog: true,      // Toggle sections on/off
+    projects: true,
+    contact: true
+  }
+}
 ```
 
-### 2. Install Dependencies
+Colors are set in `tailwind.config.ts` via the `brandColors` object at the top.
 
-I use `pnpm` for fast package management:
+## Running Locally
 
 ```bash
 pnpm install
-```
-
-### 3. Start the Development Server
-
-Now, fire it up!
-
-```bash
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## Customization
-
-The best part is how easy it is to customize. There's a file called `brand.config.ts` where I just updated my name, bio, and social links, and the whole site updated automatically.
-
-Stay tuned for more updates!
+Opens at [localhost:3000](http://localhost:3000).

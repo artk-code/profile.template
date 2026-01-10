@@ -1,58 +1,40 @@
 ---
-title: "Your First Blog Post"
+title: "Writing Blog Posts"
 date: "2024-01-01"
-excerpt: "This is an example blog post. Edit or delete this file to add your own content."
+excerpt: "How to create and format blog posts using MDX files."
 category: "Getting Started"
 ---
 
-# Your First Blog Post
+# Writing Blog Posts
 
-This is an example post to help you get started with your blog. You can edit or delete this file.
+Blog posts live in `content/posts/` as `.mdx` files. Drop a new file in there and it appears on the site automatically.
 
-## How to Create Blog Posts
+## Frontmatter
 
-Create new posts by adding `.mdx` files to the `content/posts` folder. Each post needs frontmatter at the top:
+Each post needs metadata at the top:
 
 ```markdown
 ---
-title: "Your Post Title"
+title: "Post Title"
 date: "YYYY-MM-DD"
-excerpt: "A short summary shown in the blog list"
+excerpt: "Summary shown in the blog list"
 category: "Optional Category"
 ---
 ```
 
-## Formatting Examples
+## Markdown Support
 
-You can use all standard Markdown features:
+Standard Markdown works out of the box:
 
-### Text Styling
-
-- **Bold text** for emphasis
-- *Italic text* for subtle emphasis
+- **Bold** and *italic* text
 - `inline code` for technical terms
-
-### Code Blocks
+- Code blocks with syntax highlighting
+- Tables, blockquotes, and lists
 
 ```javascript
-// Syntax highlighting works automatically
-function greet(name) {
-  return `Hello, ${name}!`;
+function example() {
+  return "Syntax highlighting included";
 }
 ```
 
-### Lists and Tables
-
-| Column 1 | Column 2 | Column 3 |
-|----------|----------|----------|
-| Data     | Data     | Data     |
-
-### Blockquotes
-
-> Use blockquotes to highlight important information or quotes.
-
-## Next Steps
-
-1. Edit this post or delete it
-2. Create your own posts in `content/posts/`
-3. Each post appears automatically in your blog section
+Posts are sorted by date (newest first) and reading time is calculated automatically.
