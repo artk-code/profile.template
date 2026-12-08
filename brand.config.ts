@@ -39,7 +39,7 @@ export const BrandConfig = {
   },
   "portfolio": {
     // Replace /profile.svg in the public folder with your own photo
-    "profilePhoto": "/profile.svg",
+    "profilePhoto": "/profile.png",
     // Edit "bio" to write a short paragraph about yourself and your experience
     "bio": "Write a brief bio about yourself, your background, and what you do.",
     // Edit "location" to show where you're based (or remove this line to hide it)
